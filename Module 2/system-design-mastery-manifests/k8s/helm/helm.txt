@@ -1,0 +1,1 @@
+# Install redis cluster - 6 nodes

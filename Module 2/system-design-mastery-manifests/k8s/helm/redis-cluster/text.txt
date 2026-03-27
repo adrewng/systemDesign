@@ -1,0 +1,1 @@
+helm install redis-cluster oci://registry-1.docker.io/bitnamicharts/redis-cluster -f redis-cluster.yaml

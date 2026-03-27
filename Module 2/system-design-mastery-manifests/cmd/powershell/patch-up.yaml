@@ -1,0 +1,12 @@
+spec:
+  template:
+    spec:
+      containers:
+        - name: k8s-pod
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 400m
+              memory: 512Mi

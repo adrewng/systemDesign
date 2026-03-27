@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-pod
+  labels:
+    app: k8s-pod
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: k8s-pod
+  template:
+    metadata:
+      labels:
+        app: k8s-pod
+    spec:
+      containers:
+        - name: k8s-pod
+          image: kanibot/k8s-pod:latest
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              # backend này chính là cái node hồi nãy nó có nhiệm vụ in ra thông tin của node
+              # cpu tối thiếu là 0.1 CPU (0.1 nhân, và nó xài 128MB ram)
+              # CPU tối đa là 0.2 CPU (0.2 nhân, và nó xài 256MB ram)
+              cpu: "100m"      # 0.1 CPU
+              memory: "128Mi"  # ~128MB
+            limits:
+              cpu: "200m"      # max 0.2 CPU
+              memory: "256Mi"  # max ~256MB
