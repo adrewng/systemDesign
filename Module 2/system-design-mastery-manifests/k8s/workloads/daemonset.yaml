@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: k8s-pod
-          image: kanibot/k8s-pod:latest
+          image: adrewng/k8s-pod:latest
           ports:
             - containerPort: 3000
           resources:

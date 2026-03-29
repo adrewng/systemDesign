@@ -5,9 +5,16 @@ metadata:
   labels:
     app: k8s-pod
 spec:
+  securityContext:
+    fsGroup: 1000
   containers:
     - name: k8s-pod
-      image: kanibot/k8s-pod:latest
+      image: adrewng/k8s-pod:latest
+      envFrom:
+        - configMapRef:
+            name: k8s-pod-config
+        - secretRef:
+            name: k8s-pod-secret
       ports:
         - containerPort: 3000
       resources:
@@ -19,3 +26,14 @@ spec:
           # CPU tối đa: 0.2 CPU (200m) và RAM tối đa: 256Mi
           cpu: "200m"
           memory: "256Mi"
+      securityContext:
+        runAsUser: 0
+      # volumeMounts:
+      #   - name: app-storage
+      #     # mount vào path này (trên pod thì dùng path này)
+      #     mountPath: /app/data
+  # volumes:
+  #   - name: app-storage
+  #     persistentVolumeClaim:
+  #       # name của metadata của pvc sẽ clam vô
+  #       claimName: pvc-2gb

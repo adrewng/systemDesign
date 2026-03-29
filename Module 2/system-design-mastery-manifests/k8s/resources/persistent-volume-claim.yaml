@@ -1,3 +1,4 @@
+# pvc là đơn xin để pod đăng kí sử dụng pv
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

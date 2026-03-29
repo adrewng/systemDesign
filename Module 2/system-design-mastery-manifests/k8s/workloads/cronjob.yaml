@@ -5,7 +5,7 @@ metadata:
   labels:
     app: k8s-pod-cronjob
 spec:
-  schedule: "*/10 * * * *"
+  schedule: "* * * * *"
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 60
   successfulJobsHistoryLimit: 3
@@ -21,7 +21,8 @@ spec:
           restartPolicy: Never
           containers:
             - name: k8s-pod
-              image: kanibot/k8s-pod:latest
+              image: adrewng/k8s-pod:latest
+              command: ["sh", "-c", "date; echo hello cronjob; sleep 5; exit 0"]
               ports:
                 - containerPort: 3000
               resources:

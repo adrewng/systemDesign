@@ -14,7 +14,8 @@ spec:
       restartPolicy: Never
       containers:
         - name: k8s-pod
-          image: kanibot/k8s-pod:latest
+          image: adrewng/k8s-pod:latest
+          # command: ["sh", "-c", "echo start && exit 1"]
           ports:
             - containerPort: 3000
           resources:

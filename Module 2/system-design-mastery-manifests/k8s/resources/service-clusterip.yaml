@@ -1,3 +1,4 @@
+# Expose Pod trong nội bộ cluster
 apiVersion: v1
 kind: Service
 metadata:
@@ -5,6 +6,7 @@ metadata:
   labels:
     app: k8s-pod
 spec:
+  # Select (route traffic) dựa theo label của pod phù hợp
   selector:
     app: k8s-pod
   ports:
