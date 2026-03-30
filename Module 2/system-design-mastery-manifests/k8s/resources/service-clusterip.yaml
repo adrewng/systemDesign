@@ -1,14 +1,14 @@
-# Expose Pod trong nội bộ cluster
+# ClusterIP là một Service tạo ra 1 IP nội bộ ổn định, dùng để truy cập và load balance tới các Pod được chọn bởi selector trong cluster
 apiVersion: v1
 kind: Service
 metadata:
-  name: k8s-pod-svc
+  name: k8s-pod-clusterip-svc
   labels:
     app: k8s-pod
 spec:
   # Select (route traffic) dựa theo label của pod phù hợp
   selector:
-    app: k8s-pod
+    app: k8s-pod-deployment
   ports:
     - name: http
       protocol: TCP
